@@ -100,11 +100,11 @@ pub fn linux_mem_usage(
 				MemoryType::Swap => vec!["SwapFree"],
 			};
 
-			(v, vec![])
+			(v, vec!["Active(anon)"])
 		}
 		MemoryStat::Used => match memtype {
 			MemoryType::Main => {
-				let mut sub = vec!["MemAvailable", "Active(anon)"];
+				let mut sub = vec!["MemAvailable"];
 				let mut add = vec!["MemTotal"];
 
 				if include_swap {
