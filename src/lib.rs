@@ -134,10 +134,10 @@ pub fn linux_mem_usage(
 		let parts: Vec<&str> = line.split(':').collect();
 		if add.contains(&parts[0]) {
 			let stats: Vec<&str> = parts[1].trim().split(' ').collect();
-			result += stats[0].parse::<i64>()?;
+			result += stats[0].parse::<i64>().unwrap_or(0);
 		} else if subtract.contains(&parts[0]) {
 			let stats: Vec<&str> = parts[1].trim().split(' ').collect();
-			result -= stats[0].parse::<i64>()?;
+			result -= stats[0].parse::<i64>().unwrap_or(0);
 		}
 	}
 
@@ -159,12 +159,12 @@ fn linux_read_cpu_stat(remove_iowait: bool) -> Result<(f64, f64), Box<dyn std::e
 				.reduce(|x, y| x + y)
 				.unwrap_or(0.0);
 
-			let idle: f64 = line[4].parse().unwrap();
+			let idle: f64 = line[4].parse().unwrap_or(0.0);
 
 			let mut active = total_used - idle;
 
 			if remove_iowait {
-				let iowait: f64 = line[5].parse().unwrap();
+				let iowait: f64 = line[5].parse().unwrap_or(0.0);
 				active -= iowait;
 			}
 

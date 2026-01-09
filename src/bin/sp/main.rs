@@ -105,14 +105,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 			if args.full_values {
 				println!("{}", value);
 			} else {
-				let value = repr_size::Size::from(usize::try_from(value)?);
+				let positive = value >= 0;
+				// hilarious fucking bug
+				let value =
+					repr_size::Size::from(usize::try_from(if positive { value } else { -value })?);
 				let repr = if let Some(unit) = args.units {
 					value.repr(unit.into())
 				} else {
 					value.to_string()
 				};
 
-				println!("{}", repr);
+				println!("{}{}", if positive { "" } else { "-" }, repr);
 			}
 		}
 	}
